@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIVE 24/7 Badge</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Anton', Arial, sans-serif;
+  }
+  .wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px;
+    border-radius: 16px;
+    background: rgba(18, 6, 35, 0.34);
+    border: 2px solid rgba(255, 91, 200, 0.75);
+    box-shadow:
+      0 0 10px rgba(255, 91, 200, 0.7),
+      0 0 24px rgba(157, 101, 255, 0.45),
+      inset 0 0 12px rgba(255,255,255,0.05);
+    backdrop-filter: blur(4px);
+  }
+  .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff4f9f;
+    box-shadow:
+      0 0 8px #ff4f9f,
+      0 0 18px #ff4f9f,
+      0 0 28px rgba(255,79,159,.7);
+    animation: pulse 1.25s ease-in-out infinite;
+    flex: 0 0 auto;
+  }
+  .live {
+    color: #ffffff;
+    font-size: clamp(28px, 8vw, 54px);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-shadow:
+      0 0 6px rgba(255,255,255,.75),
+      0 0 12px rgba(255,91,200,.9);
+  }
+  .slash {
+    color: #ff5bc8;
+    font-size: clamp(25px, 7vw, 48px);
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(255,91,200,.85);
+  }
+  .always {
+    color: #70e8ff;
+    font-size: clamp(28px, 8vw, 54px);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-shadow:
+      0 0 6px rgba(112,232,255,.8),
+      0 0 16px rgba(112,232,255,.75);
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.72); opacity: 0.45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">
+      <span class="dot"></span>
+      <span class="live">LIVE</span>
+      <span class="slash">•</span>
+      <span class="always">24/7</span>
+    </div>
+  </div>
+</body>
+</html>
