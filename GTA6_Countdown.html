@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA VI Release Countdown</title>
+<style>
+:root{--pink:#ff5bc8;--purple:#9d65ff;--cyan:#70e8ff;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,Helvetica,sans-serif}
+.countdown-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--white)}
+.countdown{width:100%;text-align:center;padding:10px 14px}
+.title{font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(16px,3.3vw,42px);margin-bottom:10px;text-shadow:0 0 8px rgba(255,91,200,.85),0 0 18px rgba(157,101,255,.65)}
+.timer{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,1.5vw,24px)}
+.unit{min-width:0}
+.num{display:block;font-weight:900;font-variant-numeric:tabular-nums;font-size:clamp(32px,7vw,94px);line-height:.95;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.8),0 0 14px rgba(255,91,200,.95),0 0 30px rgba(157,101,255,.65)}
+.label{display:block;margin-top:8px;font-size:clamp(9px,1.7vw,20px);font-weight:800;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase;text-shadow:0 0 10px rgba(112,232,255,.65)}
+.sep{font-size:clamp(28px,6vw,82px);line-height:.9;font-weight:900;color:var(--pink);text-shadow:0 0 14px rgba(255,91,200,.9)}
+.date{margin-top:12px;font-weight:800;letter-spacing:.12em;font-size:clamp(10px,2vw,24px);color:#ffd7f1;text-transform:uppercase}
+.done{font-size:clamp(34px,7vw,90px);font-weight:900;color:white;text-shadow:0 0 8px rgba(255,255,255,.8),0 0 20px rgba(255,91,200,1),0 0 40px rgba(157,101,255,.8)}
+</style>
+</head>
+<body>
+<div class="countdown-wrap">
+  <div class="countdown" id="countdownBox">
+    <div class="title">GTA VI DROPS IN</div>
+    <div class="timer">
+      <div class="unit"><span class="num" id="days">000</span><span class="label">Days</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+    <div class="date">November 19, 2026</div>
+  </div>
+</div>
+<script>
+const RELEASE_TIME = "2026-11-19T00:00:00-05:00";
+const target = new Date(RELEASE_TIME).getTime();
+const d=document.getElementById("days"),h=document.getElementById("hours"),m=document.getElementById("minutes"),s=document.getElementById("seconds"),box=document.getElementById("countdownBox");
+const pad=(n,l=2)=>String(n).padStart(l,"0");
+function update(){
+  let remaining=target-Date.now();
+  if(remaining<=0){box.innerHTML='<div class="done">GTA VI IS HERE!</div>';return}
+  const total=Math.floor(remaining/1000);
+  d.textContent=pad(Math.floor(total/86400),3);
+  h.textContent=pad(Math.floor((total%86400)/3600));
+  m.textContent=pad(Math.floor((total%3600)/60));
+  s.textContent=pad(total%60);
+  setTimeout(update,1000-(Date.now()%1000)+15);
+}
+update();
+</script>
+</body>
+</html>
