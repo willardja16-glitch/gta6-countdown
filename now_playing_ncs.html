@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Now Playing - NCS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800&display=swap');
+  * { box-sizing:border-box; }
+  html, body {
+    margin:0; width:100%; height:100%; overflow:hidden; background:transparent;
+    font-family:'Montserrat', Arial, sans-serif;
+  }
+  .wrap {
+    width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  }
+  .card {
+    width:100%;
+    padding:10px 16px;
+    border-radius:16px;
+    background:rgba(18, 6, 35, 0.30);
+    border:2px solid rgba(112,232,255,.55);
+    box-shadow:
+      0 0 10px rgba(112,232,255,.35),
+      0 0 20px rgba(255,91,200,.25),
+      inset 0 0 10px rgba(255,255,255,.04);
+  }
+  .label {
+    font-family:'Anton', Arial, sans-serif;
+    font-size:clamp(18px, 3vw, 34px);
+    line-height:1;
+    letter-spacing:.08em;
+    color:#ffffff;
+    text-transform:uppercase;
+    text-shadow: 0 0 6px rgba(255,255,255,.7), 0 0 14px rgba(255,91,200,.8);
+  }
+  .track {
+    margin-top:6px;
+    font-weight:800;
+    font-size:clamp(18px, 3.2vw, 30px);
+    color:#70e8ff;
+    line-height:1.15;
+    text-shadow:0 0 8px rgba(112,232,255,.65);
+  }
+  .artist {
+    margin-top:3px;
+    font-weight:700;
+    font-size:clamp(12px, 2vw, 20px);
+    color:#ffd7f1;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+  .ncs {
+    margin-top:6px;
+    font-size:clamp(10px, 1.5vw, 14px);
+    color:#ffffff;
+    opacity:.85;
+  }
+  .bar {
+    margin-top:9px;
+    width:100%;
+    height:7px;
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+    overflow:hidden;
+  }
+  .fill {
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, #ff5bc8, #70e8ff);
+    box-shadow:0 0 10px rgba(112,232,255,.8);
+    transition: width 1s linear;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="label">Now Playing</div>
+    <div class="track" id="track">Late At Night</div>
+    <div class="artist" id="artist">CiDE & VIDE</div>
+    <div class="ncs">Music provided by NCS</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+</div>
+
+<script>
+/*
+ HOW THIS WORKS:
+ - Put your songs here in the SAME ORDER as your Upstream playlist.
+ - duration is in seconds.
+ - Start the music playlist and this widget at roughly the same time.
+ - If timing ever drifts, just refresh the widget layer once.
+
+ NOTE:
+ These durations are starter values. If your specific files have slightly different lengths
+ (especially instrumental versions), edit the durations below to match your actual audio files.
+*/
+const songs = [
+  { title: "Late At Night", artist: "CiDE & VIDE", duration: 180 },
+  { title: "Glowing At Night", artist: "Jo Cohen & BQ", duration: 187 },
+  { title: "Melrose At Midnight", artist: "Light Years Away", duration: 205 },
+  { title: "Orphic Night", artist: "NIVIRO feat. Diandra Faye", duration: 188 },
+  { title: "All Night", artist: "Toxic Joy", duration: 170 }
+];
+
+const trackEl = document.getElementById("track");
+const artistEl = document.getElementById("artist");
+const fillEl = document.getElementById("fill");
+
+let songIndex = 0;
+let songStart = Date.now();
+
+function renderSong() {
+  const song = songs[songIndex];
+  trackEl.textContent = song.title;
+  artistEl.textContent = song.artist;
+  songStart = Date.now();
+}
+
+function tick() {
+  const song = songs[songIndex];
+  const elapsed = (Date.now() - songStart) / 1000;
+  const progress = Math.max(0, Math.min(100, (elapsed / song.duration) * 100));
+  fillEl.style.width = progress + "%";
+
+  if (elapsed >= song.duration) {
+    songIndex = (songIndex + 1) % songs.length;
+    renderSong();
+  }
+  requestAnimationFrame(tick);
+}
+
+renderSong();
+tick();
+</script>
+</body>
+</html>
