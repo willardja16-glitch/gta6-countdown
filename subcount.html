@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectNFT1 Subscriber Count</title>
+<style>
+  :root{
+    --pink:#ff5bc8;
+    --purple:#9d65ff;
+    --cyan:#70e8ff;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:transparent;
+    font-family:Arial,Helvetica,sans-serif;
+  }
+  .wrap{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--white);
+  }
+  .counter{
+    text-align:center;
+    width:100%;
+    padding:10px 16px;
+  }
+  .label{
+    font-size:clamp(15px,3.2vw,34px);
+    font-weight:900;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:#fff;
+    text-shadow:
+      0 0 8px rgba(255,91,200,.9),
+      0 0 18px rgba(157,101,255,.7);
+  }
+  .count{
+    margin-top:5px;
+    font-size:clamp(36px,8vw,88px);
+    line-height:1;
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+    color:#fff;
+    text-shadow:
+      0 0 7px rgba(255,255,255,.8),
+      0 0 14px rgba(255,91,200,1),
+      0 0 28px rgba(157,101,255,.75);
+  }
+  .handle{
+    margin-top:7px;
+    font-size:clamp(10px,1.8vw,18px);
+    font-weight:800;
+    letter-spacing:.12em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    text-shadow:0 0 9px rgba(112,232,255,.65);
+  }
+  .status{
+    margin-top:6px;
+    font-size:12px;
+    color:rgba(255,255,255,.75);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="counter">
+    <div class="label">Subscribers</div>
+    <div class="count" id="count">---</div>
+    <div class="handle">@ProjectNFT1</div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<script>
+/*
+  IMPORTANT:
+  Replace YOUR_YOUTUBE_API_KEY_HERE with your restricted YouTube Data API v3 key.
+  Do not share your key publicly.
+*/
+const API_KEY = "AIzaSyCJsar69id564bnQAVPfzD3pf5h-T4EYUw";
+const HANDLE = "@ProjectNFT1";
+
+const countEl = document.getElementById("count");
+const statusEl = document.getElementById("status");
+
+function formatCount(n){
+  return Number(n).toLocaleString("en-US");
+}
+
+async function refreshCount(){
+  if (!API_KEY || API_KEY === "YOUR_YOUTUBE_API_KEY_HERE"){
+    statusEl.textContent = "Add your YouTube API key in the file.";
+    return;
+  }
+
+  try{
+    const url =
+      "https://www.googleapis.com/youtube/v3/channels" +
+      "?part=statistics" +
+      "&forHandle=" + encodeURIComponent(HANDLE) +
+      "&key=" + encodeURIComponent(API_KEY);
+
+    const res = await fetch(url, {cache:"no-store"});
+    const data = await res.json();
+
+    if (!res.ok){
+      throw new Error(data?.error?.message || "YouTube API request failed");
+    }
+
+    if (!data.items || !data.items.length){
+      throw new Error("Channel not found");
+    }
+
+    const stats = data.items[0].statistics;
+
+    if (stats.hiddenSubscriberCount){
+      countEl.textContent = "HIDDEN";
+      statusEl.textContent = "";
+      return;
+    }
+
+    countEl.textContent = formatCount(stats.subscriberCount);
+    statusEl.textContent = "";
+  }catch(err){
+    countEl.textContent = "—";
+    statusEl.textContent = err.message || "Unable to load subscriber count";
+  }
+}
+
+refreshCount();
+setInterval(refreshCount, 60000);
+</script>
+</body>
+</html>
