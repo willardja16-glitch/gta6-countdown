@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 6 Live Viewers & Likes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@700;800&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Montserrat',Arial,sans-serif}
+.wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.stats{display:flex;gap:14px;width:100%;padding:8px}
+.stat{flex:1;min-width:0;text-align:center;padding:12px 14px;border-radius:16px;background:rgba(18,6,35,.30);border:2px solid rgba(255,91,200,.55);box-shadow:0 0 10px rgba(255,91,200,.35),0 0 22px rgba(157,101,255,.25),inset 0 0 10px rgba(255,255,255,.04)}
+.label{font-family:'Anton',Arial,sans-serif;font-size:clamp(14px,2.8vw,28px);line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.7),0 0 12px rgba(255,91,200,.75)}
+.value{margin-top:8px;font-family:'Anton',Arial,sans-serif;font-size:clamp(30px,6vw,64px);line-height:1;color:#70e8ff;font-variant-numeric:tabular-nums;text-shadow:0 0 7px rgba(112,232,255,.9),0 0 18px rgba(112,232,255,.65),0 0 28px rgba(157,101,255,.35)}
+.status{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.65)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Current Viewers</div>
+      <div class="value" id="viewers">—</div>
+    </div>
+    <div class="stat">
+      <div class="label">Likes</div>
+      <div class="value" id="likes">—</div>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+<script>
+const API_KEY = "AIzaSyCJsar69id564bnQAVPfzD3pf5h-T4EYUw";
+const VIDEO_ID = "ii_RNl9iKoI";
+
+const viewersEl = document.getElementById("viewers");
+const likesEl = document.getElementById("likes");
+const statusEl = document.getElementById("status");
+
+function fmt(n){
+  if(n === undefined || n === null || n === "") return "—";
+  return Number(n).toLocaleString("en-US");
+}
+
+async function refreshStats(){
+  if(!API_KEY || API_KEY === "AIzaSyCJsar69id564bnQAVPfzD3pf5h-T4EYUw"){
+    statusEl.textContent = "Add your YouTube API key in the file.";
+    return;
+  }
+  try{
+    const url =
+      "https://www.googleapis.com/youtube/v3/videos" +
+      "?part=statistics,liveStreamingDetails" +
+      "&id=" + encodeURIComponent(VIDEO_ID) +
+      "&key=" + encodeURIComponent(API_KEY);
+
+    const res = await fetch(url, {cache:"no-store"});
+    const data = await res.json();
+
+    if(!res.ok){
+      throw new Error((data && data.error && data.error.message) || "YouTube API request failed");
+    }
+    if(!data.items || !data.items.length){
+      throw new Error("Livestream video not found");
+    }
+
+    const item = data.items[0];
+    const stats = item.statistics || {};
+    const live = item.liveStreamingDetails || {};
+
+    likesEl.textContent = fmt(stats.likeCount);
+    viewersEl.textContent = live.concurrentViewers !== undefined ? fmt(live.concurrentViewers) : "—";
+    statusEl.textContent = "";
+  }catch(err){
+    statusEl.textContent = err.message || "Unable to load live stats";
+  }
+}
+
+refreshStats();
+setInterval(refreshStats, 30000);
+</script>
+</body>
+</html>
