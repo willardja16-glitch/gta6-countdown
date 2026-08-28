@@ -1,27 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ProjectNFT1 - Subscribe Like Giveaway Overlay</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectNFT1 Giveaway Overlay</title>
 <style>
   :root{
-    --pink:#ff5bc8;
-    --purple:#9d65ff;
-    --cyan:#70e8ff;
+    --pink:#ff58c8;
+    --purple:#9b66ff;
+    --cyan:#6ce8ff;
     --white:#ffffff;
-    --panel:rgba(9, 8, 28, 0.76);
-    --panel2:rgba(20, 10, 48, 0.70);
+    --panel:rgba(9,8,27,.78);
   }
 
   *{box-sizing:border-box}
-
   html,body{
     margin:0;
     width:100%;
     height:100%;
-    overflow:hidden;
     background:transparent;
+    overflow:hidden;
     font-family:Arial, Helvetica, sans-serif;
   }
 
@@ -32,195 +30,251 @@
     pointer-events:none;
   }
 
-  /* Bottom subscribe / like bar */
-  .support-bar{
-    position:absolute;
-    left:50%;
-    bottom:4.5%;
-    transform:translateX(-50%);
-    width:min(820px, 72vw);
-    padding:16px 26px 14px;
-    text-align:center;
-    border:2px solid rgba(112,232,255,.85);
-    border-radius:22px;
-    background:
-      linear-gradient(90deg, rgba(255,91,200,.18), rgba(157,101,255,.20), rgba(112,232,255,.16)),
-      rgba(5,5,20,.74);
-    box-shadow:
-      0 0 18px rgba(112,232,255,.45),
-      0 0 34px rgba(157,101,255,.30),
-      inset 0 0 24px rgba(255,91,200,.10);
-    backdrop-filter: blur(5px);
-  }
-
-  .main-cta{
-    font-size:clamp(24px, 2.4vw, 45px);
-    line-height:1;
-    font-weight:1000;
-    letter-spacing:1.2px;
-    color:var(--white);
-    text-transform:uppercase;
-    text-shadow:
-      0 0 8px rgba(255,255,255,.35),
-      0 0 14px rgba(255,91,200,.55);
-    animation:pulse 2.3s ease-in-out infinite;
-  }
-
-  .main-cta .like{color:var(--cyan)}
-  .main-cta .sub{color:var(--pink)}
-
-  .goal{
-    margin-top:8px;
-    font-size:clamp(14px, 1.3vw, 23px);
-    font-weight:900;
-    letter-spacing:2px;
-    color:var(--white);
-    text-transform:uppercase;
-  }
-
-  .goal strong{
-    color:var(--cyan);
-    text-shadow:0 0 12px rgba(112,232,255,.85);
-  }
-
-  /* Giveaway panel */
+  /* RIGHT GIVEAWAY PANEL - high and compact, does not cover bottom CTA */
   .giveaway{
     position:absolute;
-    right:2.5%;
-    top:18%;
-    width:min(355px, 28vw);
-    padding:20px 20px 18px;
-    border-radius:22px;
+    right:2.2%;
+    top:10%;
+    width:min(315px, 23vw);
+    padding:16px 16px 15px;
+    border-radius:18px;
     background:
-      linear-gradient(150deg, rgba(255,91,200,.14), rgba(157,101,255,.14), rgba(112,232,255,.10)),
+      linear-gradient(160deg, rgba(255,88,200,.14), rgba(155,102,255,.12), rgba(108,232,255,.09)),
       var(--panel);
-    border:2px solid rgba(255,91,200,.82);
+    border:2px solid rgba(255,88,200,.86);
     box-shadow:
-      0 0 20px rgba(255,91,200,.35),
-      0 0 40px rgba(157,101,255,.22);
+      0 0 18px rgba(255,88,200,.38),
+      0 0 34px rgba(155,102,255,.22);
   }
 
-  .giveaway-title{
+  .give-title{
     text-align:center;
-    font-weight:1000;
-    font-size:clamp(22px, 2vw, 34px);
     color:var(--pink);
-    letter-spacing:1px;
     text-transform:uppercase;
-    text-shadow:0 0 15px rgba(255,91,200,.85);
+    font-weight:1000;
+    font-size:clamp(20px,1.7vw,31px);
+    letter-spacing:.7px;
+    text-shadow:0 0 13px rgba(255,88,200,.8);
   }
 
-  .giveaway-subtitle{
-    text-align:center;
+  .unlock{
     margin-top:5px;
-    color:var(--white);
-    font-size:clamp(14px, 1.1vw, 20px);
-    font-weight:900;
+    text-align:center;
+    color:var(--cyan);
     text-transform:uppercase;
+    font-weight:1000;
+    font-size:clamp(12px,.95vw,17px);
+    letter-spacing:.8px;
+    text-shadow:0 0 10px rgba(108,232,255,.65);
+  }
+
+  .winner{
+    margin-top:5px;
+    text-align:center;
+    color:#fff;
+    text-transform:uppercase;
+    font-weight:900;
+    font-size:clamp(11px,.82vw,15px);
   }
 
   .divider{
-    width:76%;
+    width:78%;
     height:2px;
-    margin:14px auto;
-    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
-    box-shadow:0 0 10px rgba(112,232,255,.7);
+    margin:12px auto;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    box-shadow:0 0 9px rgba(108,232,255,.6);
   }
 
   .steps{
     display:grid;
-    gap:9px;
+    gap:8px;
   }
 
   .step{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:9px;
     padding:8px 10px;
-    border-radius:12px;
+    border-radius:11px;
     background:rgba(255,255,255,.055);
-    color:var(--white);
-    font-size:clamp(13px, 1vw, 18px);
-    font-weight:850;
+    color:#fff;
     text-transform:uppercase;
-    letter-spacing:.5px;
+    font-size:clamp(12px,.85vw,16px);
+    font-weight:900;
   }
 
-  .step .icon{
-    width:30px;
+  .icon{
+    width:25px;
     text-align:center;
-    font-size:21px;
+    font-size:18px;
   }
 
-  .foot{
-    margin-top:13px;
+  .small-note{
+    margin-top:10px;
     text-align:center;
-    color:var(--cyan);
-    font-size:clamp(11px, .82vw, 15px);
+    color:rgba(255,255,255,.78);
+    font-size:clamp(9px,.68vw,12px);
     font-weight:800;
     text-transform:uppercase;
-    letter-spacing:.7px;
-    text-shadow:0 0 8px rgba(112,232,255,.5);
+    letter-spacing:.6px;
   }
 
-  .brand{
+  /* BOTTOM LEFT GOAL */
+  .goal-card{
     position:absolute;
-    left:2.5%;
-    bottom:5.1%;
-    font-size:clamp(13px, 1vw, 19px);
-    font-weight:900;
-    color:rgba(255,255,255,.9);
-    letter-spacing:1.4px;
+    left:3.2%;
+    bottom:3.1%;
+    width:min(305px, 22vw);
+    padding:11px 14px 12px;
+    border-radius:15px;
+    background:rgba(8,8,25,.78);
+    border:2px solid rgba(108,232,255,.72);
+    box-shadow:
+      0 0 15px rgba(108,232,255,.28),
+      0 0 28px rgba(155,102,255,.17);
+  }
+
+  .goal-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:10px;
+  }
+
+  .goal-label{
+    color:#fff;
+    font-size:clamp(11px,.8vw,15px);
     text-transform:uppercase;
-    text-shadow:0 0 10px rgba(157,101,255,.7);
+    font-weight:1000;
+    letter-spacing:.7px;
+  }
+
+  .goal-number{
+    color:var(--cyan);
+    font-size:clamp(13px,.95vw,18px);
+    font-weight:1000;
+    text-shadow:0 0 9px rgba(108,232,255,.7);
+  }
+
+  .progress{
+    width:100%;
+    height:10px;
+    margin-top:8px;
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.15);
+  }
+
+  .progress-fill{
+    width:24.5%;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+    box-shadow:0 0 12px rgba(108,232,255,.65);
+  }
+
+  .percent{
+    margin-top:5px;
+    text-align:right;
+    color:rgba(255,255,255,.78);
+    font-size:clamp(9px,.65vw,12px);
+    font-weight:800;
+  }
+
+  /* BOTTOM CENTER CTA - smaller than before */
+  .cta{
+    position:absolute;
+    left:50%;
+    bottom:2.6%;
+    transform:translateX(-50%);
+    width:min(620px, 45vw);
+    padding:11px 20px 10px;
+    text-align:center;
+    border-radius:16px;
+    background:
+      linear-gradient(90deg,rgba(255,88,200,.13),rgba(155,102,255,.15),rgba(108,232,255,.12)),
+      rgba(6,6,22,.78);
+    border:2px solid rgba(108,232,255,.76);
+    box-shadow:
+      0 0 16px rgba(108,232,255,.3),
+      0 0 28px rgba(155,102,255,.18);
+  }
+
+  .cta-main{
+    color:#fff;
+    text-transform:uppercase;
+    font-weight:1000;
+    font-size:clamp(17px,1.6vw,28px);
+    letter-spacing:.8px;
+    white-space:nowrap;
+    text-shadow:0 0 9px rgba(255,255,255,.3);
+    animation:pulse 2.5s ease-in-out infinite;
+  }
+
+  .cta-main .like{color:var(--cyan)}
+  .cta-main .sub{color:var(--pink)}
+
+  .cta-sub{
+    margin-top:4px;
+    color:#fff;
+    text-transform:uppercase;
+    font-size:clamp(10px,.72vw,13px);
+    font-weight:900;
+    letter-spacing:1.1px;
   }
 
   @keyframes pulse{
-    0%,100%{transform:scale(1); opacity:1}
-    50%{transform:scale(1.025); opacity:.94}
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.018)}
   }
 
-  @media (max-width: 900px){
-    .giveaway{
-      width:35vw;
-      right:1.5%;
-      top:13%;
-    }
-    .support-bar{
-      width:75vw;
-      bottom:3%;
-    }
-    .brand{display:none}
+  @media (max-width: 1000px){
+    .giveaway{width:26vw; right:1.6%; top:8%}
+    .goal-card{width:25vw; left:2%}
+    .cta{width:43vw}
   }
 </style>
 </head>
 <body>
-  <div class="stage">
+<div class="stage">
 
-    <div class="giveaway">
-      <div class="giveaway-title">🎁 GTA 6 Giveaway</div>
-      <div class="giveaway-subtitle">Most Active Supporter Wins</div>
-      <div class="divider"></div>
+  <div class="giveaway">
+    <div class="give-title">🎁 GTA 6 Giveaway</div>
+    <div class="unlock">Unlocks at 1,000 Subscribers</div>
+    <div class="winner">Most Active Supporter Wins</div>
 
-      <div class="steps">
-        <div class="step"><span class="icon">🔴</span><span>Subscribe</span></div>
-        <div class="step"><span class="icon">👍</span><span>Like the Stream</span></div>
-        <div class="step"><span class="icon">💬</span><span>Stay Active</span></div>
-      </div>
+    <div class="divider"></div>
 
-      <div class="foot">Winner announced closer to GTA 6 launch</div>
+    <div class="steps">
+      <div class="step"><span class="icon">🔴</span><span>Subscribe</span></div>
+      <div class="step"><span class="icon">👍</span><span>Like the Stream</span></div>
+      <div class="step"><span class="icon">💬</span><span>Stay Active</span></div>
     </div>
 
-    <div class="support-bar">
-      <div class="main-cta">
-        <span class="like">👍 Like The Stream</span>
-        &nbsp;•&nbsp;
-        <span class="sub">🔴 Subscribe</span>
-      </div>
-      <div class="goal">Road To <strong>1,000 Subscribers</strong></div>
-    </div>
-
-    <div class="brand">@PROJECTNFT1</div>
+    <div class="small-note">Winner announced closer to GTA 6 launch</div>
   </div>
+
+  <div class="goal-card">
+    <div class="goal-top">
+      <div class="goal-label">Road to 1,000</div>
+      <div class="goal-number">245 / 1,000</div>
+    </div>
+    <div class="progress">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="percent">24.5% Complete</div>
+  </div>
+
+  <div class="cta">
+    <div class="cta-main">
+      <span class="like">👍 Like The Stream</span>
+      &nbsp;•&nbsp;
+      <span class="sub">🔴 Subscribe</span>
+    </div>
+    <div class="cta-sub">Help us reach 1,000 subscribers</div>
+  </div>
+
+</div>
 </body>
 </html>
