@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectNFT1 Giveaway Auto Sub Counter</title>
+<style>
+  :root {
+    --pink:#ff58c8;
+    --purple:#9b66ff;
+    --cyan:#6ce8ff;
+    --white:#ffffff;
+    --panel:rgba(9,8,27,.78);
+  }
+
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:transparent;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+  }
+
+  .stage{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    pointer-events:none;
+  }
+
+  .giveaway{
+    position:absolute;
+    right:2.2%;
+    top:10%;
+    width:min(315px, 23vw);
+    padding:16px;
+    border-radius:18px;
+    background:
+      linear-gradient(160deg, rgba(255,88,200,.14), rgba(155,102,255,.12), rgba(108,232,255,.09)),
+      var(--panel);
+    border:2px solid rgba(255,88,200,.86);
+    box-shadow:0 0 18px rgba(255,88,200,.38),0 0 34px rgba(155,102,255,.22);
+  }
+
+  .give-title{
+    text-align:center;
+    color:var(--pink);
+    text-transform:uppercase;
+    font-weight:1000;
+    font-size:clamp(20px,1.7vw,31px);
+    letter-spacing:.7px;
+    text-shadow:0 0 13px rgba(255,88,200,.8);
+  }
+
+  .unlock{
+    margin-top:5px;
+    text-align:center;
+    color:var(--cyan);
+    text-transform:uppercase;
+    font-weight:1000;
+    font-size:clamp(12px,.95vw,17px);
+    letter-spacing:.8px;
+    text-shadow:0 0 10px rgba(108,232,255,.65);
+  }
+
+  .winner{
+    margin-top:5px;
+    text-align:center;
+    color:#fff;
+    text-transform:uppercase;
+    font-weight:900;
+    font-size:clamp(11px,.82vw,15px);
+  }
+
+  .divider{
+    width:78%;
+    height:2px;
+    margin:12px auto;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    box-shadow:0 0 9px rgba(108,232,255,.6);
+  }
+
+  .steps{
+    display:grid;
+    gap:8px;
+  }
+
+  .step{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:8px 10px;
+    border-radius:11px;
+    background:rgba(255,255,255,.055);
+    color:#fff;
+    text-transform:uppercase;
+    font-size:clamp(12px,.85vw,16px);
+    font-weight:900;
+  }
+
+  .icon{
+    width:25px;
+    text-align:center;
+    font-size:18px;
+  }
+
+  .small-note{
+    margin-top:10px;
+    text-align:center;
+    color:rgba(255,255,255,.78);
+    font-size:clamp(9px,.68vw,12px);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+  }
+
+  .goal-card{
+    position:absolute;
+    left:3.2%;
+    bottom:3.1%;
+    width:min(305px, 22vw);
+    padding:11px 14px 12px;
+    border-radius:15px;
+    background:rgba(8,8,25,.78);
+    border:2px solid rgba(108,232,255,.72);
+    box-shadow:0 0 15px rgba(108,232,255,.28),0 0 28px rgba(155,102,255,.17);
+  }
+
+  .goal-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:10px;
+  }
+
+  .goal-label{
+    color:#fff;
+    font-size:clamp(11px,.8vw,15px);
+    text-transform:uppercase;
+    font-weight:1000;
+    letter-spacing:.7px;
+  }
+
+  .goal-number{
+    color:var(--cyan);
+    font-size:clamp(13px,.95vw,18px);
+    font-weight:1000;
+    text-shadow:0 0 9px rgba(108,232,255,.7);
+  }
+
+  .progress{
+    width:100%;
+    height:10px;
+    margin-top:8px;
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.15);
+  }
+
+  .progress-fill{
+    width:0%;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+    box-shadow:0 0 12px rgba(108,232,255,.65);
+    transition:width .6s ease;
+  }
+
+  .percent{
+    margin-top:5px;
+    text-align:right;
+    color:rgba(255,255,255,.78);
+    font-size:clamp(9px,.65vw,12px);
+    font-weight:800;
+  }
+
+  .cta{
+    position:absolute;
+    left:50%;
+    bottom:2.6%;
+    transform:translateX(-50%);
+    width:min(620px, 45vw);
+    padding:11px 20px 10px;
+    text-align:center;
+    border-radius:16px;
+    background:
+      linear-gradient(90deg,rgba(255,88,200,.13),rgba(155,102,255,.15),rgba(108,232,255,.12)),
+      rgba(6,6,22,.78);
+    border:2px solid rgba(108,232,255,.76);
+    box-shadow:0 0 16px rgba(108,232,255,.3),0 0 28px rgba(155,102,255,.18);
+  }
+
+  .cta-main{
+    color:#fff;
+    text-transform:uppercase;
+    font-weight:1000;
+    font-size:clamp(17px,1.6vw,28px);
+    letter-spacing:.8px;
+    white-space:nowrap;
+    animation:pulse 2.5s ease-in-out infinite;
+  }
+
+  .cta-main .like{color:var(--cyan)}
+  .cta-main .sub{color:var(--pink)}
+
+  .cta-sub{
+    margin-top:4px;
+    color:#fff;
+    text-transform:uppercase;
+    font-size:clamp(10px,.72vw,13px);
+    font-weight:900;
+    letter-spacing:1.1px;
+  }
+
+  .status{
+    position:absolute;
+    left:3.2%;
+    bottom:0.8%;
+    color:rgba(255,255,255,.55);
+    font-size:10px;
+    font-weight:700;
+  }
+
+  @keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.018)}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="giveaway">
+    <div class="give-title">🎁 GTA 6 Giveaway</div>
+    <div class="unlock">Unlocks at 1,000 Subscribers</div>
+    <div class="winner">Most Active Supporter Wins</div>
+
+    <div class="divider"></div>
+
+    <div class="steps">
+      <div class="step"><span class="icon">🔴</span><span>Subscribe</span></div>
+      <div class="step"><span class="icon">👍</span><span>Like the Stream</span></div>
+      <div class="step"><span class="icon">💬</span><span>Stay Active</span></div>
+    </div>
+
+    <div class="small-note">Winner announced closer to GTA 6 launch</div>
+  </div>
+
+  <div class="goal-card">
+    <div class="goal-top">
+      <div class="goal-label">Road to 1,000</div>
+      <div class="goal-number" id="goalNumber">Loading...</div>
+    </div>
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="percent" id="percentText">Updating subscriber count...</div>
+  </div>
+
+  <div class="cta">
+    <div class="cta-main">
+      <span class="like">👍 Like The Stream</span>
+      &nbsp;•&nbsp;
+      <span class="sub">🔴 Subscribe</span>
+    </div>
+    <div class="cta-sub">Help us reach 1,000 subscribers</div>
+  </div>
+
+  <div class="status" id="statusText"></div>
+
+</div>
+
+<script>
+  // ==========================================================
+  // PASTE YOUR YOUTUBE DATA API KEY BETWEEN THE QUOTES BELOW
+  // Example: const API_KEY = "AIza....";
+  // ==========================================================
+  const API_KEY = "AIzaSyAWRpvw6WE4rOqjSR_BRhkBunM2h2Qy8RQ";
+
+  const CHANNEL_ID = "UCCo4LvT0ZhLHsJrTc7elPeA";
+  const GOAL = 1000;
+  const UPDATE_EVERY_MS = 60000; // 60 seconds
+
+  const goalNumber = document.getElementById("goalNumber");
+  const progressFill = document.getElementById("progressFill");
+  const percentText = document.getElementById("percentText");
+  const statusText = document.getElementById("statusText");
+
+  async function updateSubscriberCount() {
+    if (!API_KEY || API_KEY === "PASTE_YOUR_API_KEY_HERE") {
+      goalNumber.textContent = "API KEY NEEDED";
+      percentText.textContent = "Add your API key in giveaway-v3.html";
+      statusText.textContent = "Subscriber counter not connected";
+      return;
+    }
+
+    try {
+      const url =
+        "https://www.googleapis.com/youtube/v3/channels" +
+        "?part=statistics" +
+        "&id=" + encodeURIComponent(CHANNEL_ID) +
+        "&key=" + encodeURIComponent(API_KEY);
+
+      const response = await fetch(url, { cache: "no-store" });
+
+      if (!response.ok) {
+        throw new Error("YouTube API returned " + response.status);
+      }
+
+      const data = await response.json();
+
+      if (!data.items || !data.items.length) {
+        throw new Error("Channel not found");
+      }
+
+      const stats = data.items[0].statistics;
+      const subscribers = Number(stats.subscriberCount || 0);
+      const percent = Math.min((subscribers / GOAL) * 100, 100);
+
+      goalNumber.textContent =
+        subscribers.toLocaleString() + " / " + GOAL.toLocaleString();
+
+      progressFill.style.width = percent.toFixed(1) + "%";
+      percentText.textContent = percent.toFixed(1) + "% Complete";
+
+      const now = new Date();
+      statusText.textContent =
+        "Auto-updated " + now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+    } catch (error) {
+      console.error(error);
+      goalNumber.textContent = "UPDATE ERROR";
+      percentText.textContent = "Check API key / restrictions";
+      statusText.textContent = error.message;
+    }
+  }
+
+  updateSubscriberCount();
+  setInterval(updateSubscriberCount, UPDATE_EVERY_MS);
+</script>
+</body>
+</html>
